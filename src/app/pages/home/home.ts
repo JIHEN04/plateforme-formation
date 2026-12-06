@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-home',
+  standalone:true,
   imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
@@ -16,11 +18,11 @@ export class Home {
 
   //1- 1 method() to be executed in order
   //to create an instance Home
-  constructor() {}
+  constructor(private confService:ConferenceService) {}
   //2- Second method() to be executed
   ngOnInit() {
     this.title = 'Home 4DAS 9';
-    this.listConferences = [
+    this.listConferences =this.confService.list; [
       {
         id: 1,
         title: 'Angular Conference',
